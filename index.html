@@ -2,22 +2,26 @@
 <html lang="es">
 
 <head>
-    <script id="templates" src="/mi-page/assets/templates/import.js"></script>
-    <title>Esta es mi página</title>
+  <script id="templates" src="/mi-page/assets/templates/import.js"></script>
+  <title>Esta es mi página</title>
 </head>
 
 <body>
-    <div>
-        <!--<p align="right">Inicia sesión</p>-->
-        <h1 id="games">Entra a mis juegos</h1>
-        <a href="games/clicker">Cookie clicker cutre</a>
-    </div>
+  <div>
+    <!--<p align="right">Inicia sesión</p>-->
+    <h1 id="games">Entra a mis juegos</h1>
+    <a href="games/clicker">Cookie clicker cutre</a>
+    <br>
+    <h1 id="links">Ver mis links facilitados</h1>
+    <a href="links/unity">Links sobre Unity</a>
+  </div>
 
 
-    <script>
-        document.querySelector("body > div > p").addEventListener("click", () => {window.location.href = "/mi-page/login"})
-        document.getElementById("games").addEventListener("click", () => {window.location.href="games"})
-    </script>
+  <script>
+    //document.querySelector("body > div > p").addEventListener("click", () => {window.location.href = "/mi-page/login"})
+    document.getElementById("games").addEventListener("click", () => { window.location.href = "games" })
+    document.getElementById("links").addEventListener("click", () => { window.location.href = "links" })
+  </script>
 </body>
 
 </html>
