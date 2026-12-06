@@ -7,3 +7,4 @@ function importar() {
     }); //ia
 }
 document.addEventListener("DOMContentLoaded", importar); //ia
+importar();
