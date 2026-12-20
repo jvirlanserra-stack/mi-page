@@ -1,36 +1,39 @@
 <!DOCTYPE html>
 <html>
+
 <head>
-    <script id="templates" src="/mi-page/assets/templates/import.js"></script>
-    <title>3 en raya</title>
+  <script id="templates" src="/mi-page/assets/templates/import.js"></script>
+  <title>3 en raya</title>
 </head>
+
 <body>
-    <div><button id="0" onclick="clic('0');"></button></div>
-    <div>
-        <script>
+  <div><button id="0" onclick="clic('0');">-</button><button id="1" onclick="clic('1')">-</button></div>
+  <div>
+    <script>
 
-let turn = Math.round(Math.random());
-if (turn) {
-    turn = "X";
-} else {
-    turn = "O";
-}
+      let turn = Math.round(Math.random());
+      if (turn) {
+        turn = "X";
+      } else {
+        turn = "O";
+      }
 
-        </script>
+    </script>
 
-        <script>
+    <script>
 
-function clic(button) { 
-    switch (button) { 
-        case ('0'):
-            if (b0) { 
-                return;
+      function clic(button) {
+        switch (button) {
+          case ('0'):
+            if (b0) {
+              return;
             }
-    }
-}
+        }
+      }
 
-        </script>
+    </script>
 
-    </div>
+  </div>
 </body>
+
 </html>
