@@ -16,7 +16,7 @@
         fetch("FIRST.p.html")
           .then(r => r.text())
           .then(texto => {
-            document.getElementById("contenido").textContent = texto;
+            document.getElementById("contenido").innerHTML = texto;
           })
       </script>
 </body>
