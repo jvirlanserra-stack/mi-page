@@ -10,5 +10,13 @@
     <br>
     <b>20/12/2026 00:45</b>
     <br>
-    <p src="FIRST.p.html">
+    <p id="contenido"></p>
+
+      <script>
+        fetch("FIRST.p.html")
+          .then(r => r.text())
+          .then(texto => {
+            document.getElementById("contenido").textContent = texto;
+          })
+      </script>
 </body>
