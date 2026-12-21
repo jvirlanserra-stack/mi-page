@@ -7,15 +7,15 @@
 </head>
 
 <body>
-  <h1><span onclick="/*window.location.href='../'*/alert('Mi página')">Mi página</span> → <span
-      onclick="/*window.location.href='./'*/alert('UPDATES')">UPDATES</span> → 0.0.0.0</h1>
+  <h1><span onclick="window.location.href='../'">Mi página</span> → <span
+      onclick="window.location.href='./'">UPDATES</span> → 0.0.0.0</h1>
   <br>
   <b>21/12/2026 20:40</b>
   <br>
   <p id="contenido"></p>
 
   <script>
-    fetch("test.p.html")
+    fetch("../p/0.0.0.0.p.html")
       .then(r => r.text())
       .then(texto => {
         document.getElementById("contenido").innerHTML = texto;
