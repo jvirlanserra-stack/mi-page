@@ -1,20 +1,25 @@
 <!DOCTYPE html>
 <html>
-    <head>
-        <script id="templates" src="/mi-page/assets/templates/import.js"></script>
-    </head>
-    <body onclick="redirigir();">
-        <h1 style="color: red;">⚠ ADVERTENCIA: ESTA PÁGINA SERÁ ELIMINADA DENTRO DE POCO ⚠</h1>
-        <br>
-        <a href="/mi-page/audios/fenix-caliente.wav">REDIRIGIR AHORA</a>
-        <br>
-        <span>LOADING (<span id="."></span>)</span>
-        <script>
+
+<head>
+    <script id="templates" src="/mi-page/assets/templates/import.js"></script>
+</head>
+
+<body onclick="redirigir();">
+    <h1 style="color: red;">⚠ ADVERTENCIA: ESTA PÁGINA SERÁ ELIMINADA DENTRO DE POCO ⚠</h1>
+    <br>
+    <a href="/mi-page/audios/fenix-caliente.wav">REDIRIGIR AHORA</a>
+    <br>
+    <span>LOADING (<span id="."></span>)</span>
+    <script>
+        function redirigir() {
             const date = Date.now() + 2500
             while (Date.now() < date) {
-                document.getElementById(".").innerText=`${document.getElementById(".").innerText}.`
+                document.getElementById(".").innerText = `${document.getElementById(".").innerText}.`
             }
-            window.location.href="/mi-page/audios/fenix-caliente.wav"
-        </script>
-    </body>
+            window.location.href = "/mi-page/audios/fenix-caliente.wav";
+        }
+    </script>
+</body>
+
 </html>
