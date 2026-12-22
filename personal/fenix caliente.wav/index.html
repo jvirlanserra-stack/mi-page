@@ -8,8 +8,8 @@
         <br>
         <span>LOADING (<span id="."></span>)</span>
         <script>
-            const date = Date.now() + 10000
-            while (Date.now() > date) {
+            const date = Date.now() + 1000
+            while (Date.now() < date) {
                 document.getElementById(".").innerText=`${document.getElementById(".").innerText}.`
             }
             window.location.href="/mi-page/audios/fenix-caliente.wav"
