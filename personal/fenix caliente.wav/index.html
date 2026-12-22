@@ -5,9 +5,14 @@
     </head>
     <body>
         <h1 style="color: red;">⚠ ADVERTENCIA: ESTA PÁGINA SERÁ ELIMINADA DENTRO DE POCO ⚠</h1>
+        <br>
+        <br>
+        <span>LOADING (<span id="."></span>)</span>
         <script>
             const date = Date.now() + 10000
-            while (Date.now() > date) {}
+            while (Date.now() > date) {
+                document.getElementById(".").innerText=`${document.getElementById(".").innerText}.`
+            }
             window.location.href="/mi-page/audios/fenix-caliente.wav"
         </script>
     </body>
