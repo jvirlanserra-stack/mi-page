@@ -9,5 +9,9 @@ When_start {
       open project from URL ( [ search parameter ( value v) at index ( 1 ) ] )
     }
   }
-if 
+  if ( < ( (( mi variable )) ) == ( [sprite ( Objeto1 v) ( dataURI v) ] ) > ) then {
+    redirect this tab to ( " ../ " )
+  }
 }
+
+function 
