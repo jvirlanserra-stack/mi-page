@@ -1,0 +1,5 @@
+When_start {
+  clear console
+  log ( < has search parameter ( [ search parameter ( name v ) at index ( 1 ) ] ) ? > )
+  if ( < has search parameter ( [ search parameter ( name v ) at index ( 1 ) ] ) ? > ) {
+}
