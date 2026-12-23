@@ -5,7 +5,7 @@ When_start {
     set request method to ( GET v);
     send request to ( [ search parameter ( value v) at index ( 1 ) ] );
     if ( < request succeded? > ) then {
-      
+      execute();
     }
   }
 }
