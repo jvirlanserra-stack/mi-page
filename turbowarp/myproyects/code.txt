@@ -6,6 +6,8 @@ When_start {
     send request to ( [ search parameter ( value v) at index ( 1 ) ] );
     if ( < request succeded? > ) then {
       execute();
+      open project from URL ( [ search parameter ( value v) at index ( 1 ) ] )
     }
   }
+if 
 }
