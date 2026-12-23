@@ -1,5 +1,11 @@
 When_start {
-  clear console
-  log ( < has search parameter ( [ search parameter ( name v ) at index ( 1 ) ] ) ? > )
-  if ( < has search parameter ( [ search parameter ( name v ) at index ( 1 ) ] ) ? > ) {
+  clear console;
+  log ( < has search parameter ( [ search parameter ( name v) at index ( 1 ) ] ) ? > );
+  if ( < has search parameter ( [ search parameter ( name v) at index ( 1 ) ] ) ? > ) then {
+    set request method to ( GET v);
+    send request to ( [ search parameter ( value v) at index ( 1 ) ] );
+    if ( < request succeded? > ) then {
+      
+    }
+  }
 }
