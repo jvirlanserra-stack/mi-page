@@ -101,6 +101,7 @@
                       if (mi7 != " - ") {
                         if (mi8 != " - ") {
                           document.getElementById("isturnof").innerText = ` DRAW `;
+                          return true;
                         }
                       }
                     }
@@ -123,20 +124,28 @@
         */
         if (mi0 == mi1 && mi1 == mi2&&mi0!=` - `) {
           document.getElementById("isturnof").innerText = ` ${mi0} WIN!! `;
+          return true;
         } else if (mi3 == mi4 && mi4 == mi5&&mi3!=` - `) {
           document.getElementById("isturnof").innerText = ` ${mi3} WIN!! `;
+          return true;
         } else if (mi6 == mi7 && mi7 == mi8&&mi6!=` - `) {
           document.getElementById("isturnof").innerText = ` ${mi6} WIN!! `;
+          return true;
         } else if (mi0 == mi4 && mi4 == mi8&&mi0!=` - `) {
           document.getElementById("isturnof").innerText = ` ${mi0} WIN!! `;
+          return true;
         } else if (mi2 == mi4 && mi4 == mi6&&mi2!=` - `) {
           document.getElementById("isturnof").innerText = ` ${mi2} WIN!! `;
+          return true;
         } else if (mi0 == mi3 && mi3 == mi6&&mi0!=` - `) {
           document.getElementById("isturnof").innerText = ` ${mi0} WIN!! `;
+          return true;
         } else if (mi1 == mi4 && mi4 == mi7&&mi1!=` - `) {
           document.getElementById("isturnof").innerText = ` ${mi1} WIN!! `;
+          return true;
         } else if (mi2 == mi5 && mi5 == mi8&&mi2!=` - `) {
           document.getElementById("isturnof").innerText = ` ${mi2} WIN!! `;
+          return true;
         }
       }
 
