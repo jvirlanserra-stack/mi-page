@@ -72,21 +72,32 @@
       function checkend() {
 
         document.getElementById("isturnof").innerText = ` ${turn} `;
+        const mi0 = document.getElementById('0').innerText;
+        const mi1 = document.getElementById('1').innerText;
+        const mi2 = document.getElementById('2').innerText;
+
+        const mi3 = document.getElementById('3').innerText;
+        const mi4 = document.getElementById('4').innerText;
+        const mi5 = document.getElementById('5').innerText;
+
+        const mi6 = document.getElementById('6').innerText;
+        const mi7 = document.getElementById('7').innerText;
+        const mi8 = document.getElementById('8').innerText;
         checkdraw();
         checkwin();
 
       }
 
       function checkdraw() {
-        if (document.getElementById("0").innerHTML != " - ") {
-          if (document.getElementById("1").innerHTML != " - ") {
-            if (document.getElementById("2").innerHTML != " - ") {
-              if (document.getElementById("3").innerHTML != " - ") {
-                if (document.getElementById("4").innerHTML != " - ") {
-                  if (document.getElementById("5").innerHTML != " - ") {
-                    if (document.getElementById("6").innerHTML != " - ") {
-                      if (document.getElementById("7").innerHTML != " - ") {
-                        if (document.getElementById("8").innerHTML != " - ") {
+        if (mi0 != " - ") {
+          if (mi1 != " - ") {
+            if (mi2 != " - ") {
+              if (mi3 != " - ") {
+                if (mi4 != " - ") {
+                  if (mi5 != " - ") {
+                    if (mi6 != " - ") {
+                      if (mi7 != " - ") {
+                        if (mi8 != " - ") {
                           document.getElementById("isturnof").innerText = ` DRAW `;
                         }
                       }
@@ -100,17 +111,7 @@
       }
 
       function checkwin() {
-        const mi0 = document.getElementById('0').innerText;
-        const mi1 = document.getElementById('1').innerText;
-        const mi2 = document.getElementById('2').innerText;
-
-        const mi3 = document.getElementById('3').innerText;
-        const mi4 = document.getElementById('4').innerText;
-        const mi5 = document.getElementById('5').innerText;
-
-        const mi6 = document.getElementById('6').innerText;
-        const mi7 = document.getElementById('7').innerText;
-        const mi8 = document.getElementById('8').innerText;
+        
         /*
           
         0 1 2
