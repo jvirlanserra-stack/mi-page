@@ -67,13 +67,7 @@
 
     <script>
 
-      /*
-  
-      0 1 2
-      3 4 5
-      6 7 8
-  
-      */
+
 
       function checkend() {
 
@@ -106,29 +100,41 @@
       }
 
       function checkwin() {
-        const mi0 = document.getElementById('0');
-        const mi1 = document.getElementById('1');
-        const mi2 = document.getElementById('2');
+        const mi0 = document.getElementById('0').innerText;
+        const mi1 = document.getElementById('1').innerText;
+        const mi2 = document.getElementById('2').innerText;
 
-        const mi3 = document.getElementById('3');
-        const mi4 = document.getElementById('4');
-        const mi5 = document.getElementById('5');
+        const mi3 = document.getElementById('3').innerText;
+        const mi4 = document.getElementById('4').innerText;
+        const mi5 = document.getElementById('5').innerText;
 
-        const mi6 = document.getElementById('6');
-        const mi7 = document.getElementById('7');
-        const mi8 = document.getElementById('8');
+        const mi6 = document.getElementById('6').innerText;
+        const mi7 = document.getElementById('7').innerText;
+        const mi8 = document.getElementById('8').innerText;
+        /*
+          
+        0 1 2
+        3 4 5
+        6 7 8
+    
+        */
+        if (mi0 == mi1 && mi1 == mi2) {
+          document.getElementById("isturnof").innerText = ` ${mi0} WIN!! `;
+        } else if (mi3 == mi4 && mi4 == mi5) {
 
-        if (mi0==mi1&&mi1==mi2) {
-           
-        } else if (mi3==mi4&&mi4==mi5) {
-          
-        } else if (mi6==mi7&&mi7==mi8) {
-          
-        } else {
-          
+        } else if (mi6 == mi7 && mi7 == mi8) {
+
+        } else if (mi0 == mi4 && mi4 == mi8) {
+
+        } else if (mi2 == mi4 && mi4 == mi6) {
+
+        } else if (mi0 == mi3 && mi3 == mi6) {
+
+        } else if (mi1 == mi4 && mi4 == mi7) {
+
+        } else if (mi2 == mi5 && mi5 == mi8) {
+
         }
-
-      }
 
     </script>
 
