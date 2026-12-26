@@ -40,7 +40,7 @@
 
       function clic(button) {
         if (document.getElementById(button).innerHTML == ` - `) {
-          document.getElementById(button).innerHTML = ` ${turn} `
+          document.getElementById(button).innerHTML = ` ${turn} `;
           switch (turn) {
             case "O":
               turn = "X";
@@ -50,7 +50,7 @@
               turn = "O";
               break;
 
-            document.getElementById("isturnof").innerText = ` ${turn} `
+            document.getElementById("isturnof").innerText = ` ${turn} `;
           }
         }
       }
