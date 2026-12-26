@@ -72,6 +72,7 @@
       function checkend() {
 
         document.getElementById("isturnof").innerText = ` ${turn} `;
+
         const mi0 = document.getElementById('0').innerText;
         const mi1 = document.getElementById('1').innerText;
         const mi2 = document.getElementById('2').innerText;
@@ -83,6 +84,7 @@
         const mi6 = document.getElementById('6').innerText;
         const mi7 = document.getElementById('7').innerText;
         const mi8 = document.getElementById('8').innerText;
+
         checkdraw();
         checkwin();
 
@@ -111,7 +113,7 @@
       }
 
       function checkwin() {
-        
+
         /*
           
         0 1 2
@@ -119,30 +121,23 @@
         6 7 8
     
         */
-        if (mi0 != ` - `) {
-          if (mi4 != ` - `) {
-            if (mi8 != ` - `) {
-              if (mi0 == mi1 && mi1 == mi2) {
-                document.getElementById("isturnof").innerText = ` ${mi0} WIN!! `;
-              } else if (mi3 == mi4 && mi4 == mi5) {
-                document.getElementById("isturnof").innerText = ` ${mi3} WIN!! `;
-              } else if (mi6 == mi7 && mi7 == mi8) {
-                document.getElementById("isturnof").innerText = ` ${mi6} WIN!! `;
-              } else if (mi0 == mi4 && mi4 == mi8) {
-                document.getElementById("isturnof").innerText = ` ${mi0} WIN!! `;
-              } else if (mi2 == mi4 && mi4 == mi6) {
-                document.getElementById("isturnof").innerText = ` ${mi2} WIN!! `;
-              } else if (mi0 == mi3 && mi3 == mi6) {
-                document.getElementById("isturnof").innerText = ` ${mi0} WIN!! `;
-              } else if (mi1 == mi4 && mi4 == mi7) {
-                document.getElementById("isturnof").innerText = ` ${mi1} WIN!! `;
-              } else if (mi2 == mi5 && mi5 == mi8) {
-                document.getElementById("isturnof").innerText = ` ${mi2} WIN!! `;
-              }
-            }
-          }
+        if (mi0 == mi1 && mi1 == mi2&&mi0!=` - `) {
+          document.getElementById("isturnof").innerText = ` ${mi0} WIN!! `;
+        } else if (mi3 == mi4 && mi4 == mi5&&mi3!=` - `) {
+          document.getElementById("isturnof").innerText = ` ${mi3} WIN!! `;
+        } else if (mi6 == mi7 && mi7 == mi8&&mi6!=` - `) {
+          document.getElementById("isturnof").innerText = ` ${mi6} WIN!! `;
+        } else if (mi0 == mi4 && mi4 == mi8&&mi0!=` - `) {
+          document.getElementById("isturnof").innerText = ` ${mi0} WIN!! `;
+        } else if (mi2 == mi4 && mi4 == mi6&&mi2!=` - `) {
+          document.getElementById("isturnof").innerText = ` ${mi2} WIN!! `;
+        } else if (mi0 == mi3 && mi3 == mi6&&mi0!=` - `) {
+          document.getElementById("isturnof").innerText = ` ${mi0} WIN!! `;
+        } else if (mi1 == mi4 && mi4 == mi7&&mi1!=` - `) {
+          document.getElementById("isturnof").innerText = ` ${mi1} WIN!! `;
+        } else if (mi2 == mi5 && mi5 == mi8&&mi2!=` - `) {
+          document.getElementById("isturnof").innerText = ` ${mi2} WIN!! `;
         }
-
       }
 
     </script>
