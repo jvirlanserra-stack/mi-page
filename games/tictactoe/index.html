@@ -38,37 +38,7 @@
 
     </script>
 
-    <script>
-
-      /*
-  
-      0 1 2
-      3 4 5
-      6 7 8
-  
-      */
-
-      if (document.getElementById("0").innerHTML != " - ") {
-        if (document.getElementById("1").innerHTML != " - ") {
-          if (document.getElementById("2").innerHTML != " - ") {
-            if (document.getElementById("3").innerHTML != " - ") {
-              if (document.getElementById("4").innerHTML != " - ") {
-                if (document.getElementById("5").innerHTML != " - ") {
-                  if (document.getElementById("6").innerHTML != " - ") {
-                    if (document.getElementById("7").innerHTML != " - ") {
-                      if (document.getElementById("8").innerHTML != " - ") {
-                        document.getElementById("isturnof").innerText = ` DRAW `;
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-
-    </script>
+    
 
   <script>
 
@@ -88,8 +58,27 @@
               turn = "O";
               break;
           }
-          document.getElementById("isturnof").innerText = ` ${turn} `;
+          
+          checkend();
         }
+      }
+
+    </script>
+
+<script>
+
+      /*
+  
+      0 1 2
+      3 4 5
+      6 7 8
+  
+      */
+
+      function checkend() {
+        document.getElementById("isturnof").innerText = ` ${turn} `;
+        checkdraw();
+
       }
 
     </script>
