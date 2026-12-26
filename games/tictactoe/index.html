@@ -10,17 +10,17 @@
   <div>
     <h1 id="isturnof"></h1>
     <div>
-      <button id="0" onclick="clic('0');"> - </button>
-      <button id="1" onclick="clic('1');"> - </button>
-      <button id="2" onclick="clic('2');"> - </button>
+      <button id="0" onclick="clic('0');">-</button>
+      <button id="1" onclick="clic('1');">-</button>
+      <button id="2" onclick="clic('2');">-</button>
       <br>
-      <button id="3" onclick="clic('3');"> - </button>
-      <button id="4" onclick="clic('4');"> - </button>
-      <button id="5" onclick="clic('5');"> - </button>
+      <button id="3" onclick="clic('3');">-</button>
+      <button id="4" onclick="clic('4');">-</button>
+      <button id="5" onclick="clic('5');">-</button>
       <br>
-      <button id="6" onclick="clic('6');"> - </button>
-      <button id="7" onclick="clic('7');"> - </button>
-      <button id="8" onclick="clic('8');"> - </button>
+      <button id="6" onclick="clic('6');">-</button>
+      <button id="7" onclick="clic('7');">-</button>
+      <button id="8" onclick="clic('8');">-</button>
     </div>
   </div>
 
@@ -49,7 +49,7 @@
 
       function clic(button) {
         if (canclic) {
-          if (document.getElementById(button).innerHTML == ` - `) {
+          if (document.getElementById(button).innerHTML == `-`) {
             document.getElementById(button).innerHTML = ` ${turn} `;
             switch (turn) {
               case "O":
@@ -89,23 +89,23 @@
         const mi7 = document.getElementById('7').innerText;
         const mi8 = document.getElementById('8').innerText;
 
-        checkwin(mi0, mi1, mi2, mi3, mi4, mi5, mi6, mi7, mi8);
         checkdraw(mi0, mi1, mi2, mi3, mi4, mi5, mi6, mi7, mi8);
+        checkwin(mi0, mi1, mi2, mi3, mi4, mi5, mi6, mi7, mi8);
       }
 
 
 
       function checkdraw(mi0, mi1, mi2, mi3, mi4, mi5, mi6, mi7, mi8) {
 
-        if (mi0 != " - ") {
-          if (mi1 != " - ") {
-            if (mi2 != " - ") {
-              if (mi3 != " - ") {
-                if (mi4 != " - ") {
-                  if (mi5 != " - ") {
-                    if (mi6 != " - ") {
-                      if (mi7 != " - ") {
-                        if (mi8 != " - ") {
+        if (mi0 != "-") {
+          if (mi1 != "-") {
+            if (mi2 != "-") {
+              if (mi3 != "-") {
+                if (mi4 != "-") {
+                  if (mi5 != "-") {
+                    if (mi6 != "-") {
+                      if (mi7 != "-") {
+                        if (mi8 != "-") {
                           document.getElementById("isturnof").innerText = ` DRAW `;
                         }
                       }
@@ -128,28 +128,28 @@
         6 7 8
     
         */
-        if (mi0 == mi1 && mi1 == mi2 && mi0 != ` - `) {
+        if (mi0 == mi1 && mi1 == mi2 && mi0 != `-`) {
           document.getElementById("isturnof").innerText = ` ${mi0} WIN!! `;
           canclic = false;
-        } else if (mi3 == mi4 && mi4 == mi5 && mi3 != ` - `) {
+        } else if (mi3 == mi4 && mi4 == mi5 && mi3 != `-`) {
           document.getElementById("isturnof").innerText = ` ${mi3} WIN!! `;
           canclic = false;
-        } else if (mi6 == mi7 && mi7 == mi8 && mi6 != ` - `) {
+        } else if (mi6 == mi7 && mi7 == mi8 && mi6 != `-`) {
           document.getElementById("isturnof").innerText = ` ${mi6} WIN!! `;
           canclic = false;
-        } else if (mi0 == mi4 && mi4 == mi8 && mi0 != ` - `) {
+        } else if (mi0 == mi4 && mi4 == mi8 && mi0 != `-`) {
           document.getElementById("isturnof").innerText = ` ${mi0} WIN!! `;
           canclic = false;
-        } else if (mi2 == mi4 && mi4 == mi6 && mi2 != ` - `) {
+        } else if (mi2 == mi4 && mi4 == mi6 && mi2 != `-`) {
           document.getElementById("isturnof").innerText = ` ${mi2} WIN!! `;
           canclic = false;
-        } else if (mi0 == mi3 && mi3 == mi6 && mi0 != ` - `) {
+        } else if (mi0 == mi3 && mi3 == mi6 && mi0 != `-`) {
           document.getElementById("isturnof").innerText = ` ${mi0} WIN!! `;
           canclic = false;
-        } else if (mi1 == mi4 && mi4 == mi7 && mi1 != ` - `) {
+        } else if (mi1 == mi4 && mi4 == mi7 && mi1 != `-`) {
           document.getElementById("isturnof").innerText = ` ${mi1} WIN!! `;
           canclic = false;
-        } else if (mi2 == mi5 && mi5 == mi8 && mi2 != ` - `) {
+        } else if (mi2 == mi5 && mi5 == mi8 && mi2 != `-`) {
           document.getElementById("isturnof").innerText = ` ${mi2} WIN!! `;
           canclic = false;
         }
