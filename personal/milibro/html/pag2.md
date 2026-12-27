@@ -26,8 +26,8 @@ Los valores se devuelven **decodificados automáticamente**.
 ```
 const params = new URLSearchParams(location.search);
 
-let primero = [...params.values()][0];
-let segundo = [...params.values()][1];
+let primero = Array.from(params.values())[0];
+let segundo = Array.from(params.values())[1];
 ```
 
 ### **3. Obtener todos los nombres y valores**
@@ -43,7 +43,7 @@ for (const [nombre, valor] of params) {
 ### **4. Obtener todos los valores en un array**
 
 ```
-const valores = [...new URLSearchParams(location.search).values()];
+const valores = Array.from(new URLSearchParams(location.search).values());
 ```
 
 **Importante:** No necesitas usar `decodeURIComponent()`. `URLSearchParams` ya decodifica los valores, incluidos los caracteres especiales y los espacios.
