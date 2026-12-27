@@ -62,9 +62,11 @@ img {
 <div id="contenido">Cargando Markdown...</div>
 
 <script>
+const params = new URLSearchParams(location.search);
 const archivo = decodeURIComponent(
     location.search.slice(1).split("&")[0].split("=")[1] || ""
 );
+const titulo = params.get("title");
 
 if (!archivo) {
     document.getElementById("contenido").textContent =
