@@ -1,116 +1,117 @@
-
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Visor Markdown</title>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Visor Markdown</title>
 
-<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+	<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 
-<style>
-body {
-    font-family: Arial, sans-serif;
-    max-width: 900px;
-    margin: 30px auto;
-    padding: 15px;
-    line-height: 1.6;
-}
+	<style>
+		body {
+			font-family: Arial, sans-serif;
+			max-width: 900px;
+			margin: 30px auto;
+			padding: 15px;
+			line-height: 1.6;
+		}
 
-pre {
-    background: #1e1e1e;
-    color: #eee;
-    padding: 16px;
-    border-radius: 8px;
-    overflow-x: auto;
-}
+		pre {
+			background: #1e1e1e;
+			color: #eee;
+			padding: 16px;
+			border-radius: 8px;
+			overflow-x: auto;
+		}
 
-pre code {
-    font-family: Consolas, monospace;
-}
+		pre code {
+			font-family: Consolas, monospace;
+		}
 
-.code-container {
-    position: relative;
-}
+		.code-container {
+			position: relative;
+		}
 
-.copy {
-    position: absolute;
-    top: 8px;
-    right: 8px;
-    cursor: pointer;
-    padding: 5px 10px;
-}
+		.copy {
+			position: absolute;
+			top: 8px;
+			right: 8px;
+			cursor: pointer;
+			padding: 5px 10px;
+		}
 
-.code-container pre {
-    padding-top: 40px;
-}
+		.code-container pre {
+			padding-top: 40px;
+		}
 
-blockquote {
-    border-left: 4px solid #888;
-    padding-left: 15px;
-    color: #777;
-}
+		blockquote {
+			border-left: 4px solid #888;
+			padding-left: 15px;
+			color: #777;
+		}
 
-img {
-    max-width: 100%;
-}
-</style>
+		img {
+			max-width: 100%;
+		}
+	</style>
 </head>
 
 <body>
 
-<div id="contenido">Cargando Markdown...</div>
+	<div id="contenido">Cargando Markdown...</div>
 
-<script>
-const params = new URLSearchParams(location.search);
-const archivo = Array.from(params.values())[0];
-const titulo = params.get("title");
+	<script>
+		const params = new URLSearchParams(location.search);
+		const archivo = Array.from(params.values())[0];
+		const titulo = params.get("title");
 
-if (!archivo) {
-    document.getElementById("contenido").textContent =
-        "No se ha especificado ningún archivo.";
-} else {
-    fetch(archivo)
-        .then(response => {
-            if (!response.ok) throw new Error("Archivo no encontrado");
-            return response.text();
-        })
-        .then(markdown => {
-            document.getElementById("contenido").innerHTML =
-                marked.parse(markdown);
+		if (!archivo) {
+			document.getElementById("contenido").textContent =
+				"No se ha especificado ningún archivo.";
+		} else {
+			fetch(archivo)
+				.then(response => {
+					if (!response.ok) throw new Error("Archivo no encontrado");
+					return response.text();
+				})
+				.then(markdown => {
+					document.getElementById("contenido").innerHTML =
+						marked.parse(markdown);
 
-            document.querySelectorAll("pre").forEach(pre => {
-                const container = document.createElement("div");
-                container.className = "code-container";
+					document.querySelectorAll("pre").forEach(pre => {
+						const container = document.createElement("div");
+						container.className = "code-container";
 
-                const button = document.createElement("button");
-                button.className = "copy";
-                button.textContent = "Copiar";
+						const button = document.createElement("button");
+						button.className = "copy";
+						button.textContent = "Copiar";
 
-                button.addEventListener("click", async () => {
-                    const code = pre.querySelector("code");
+						button.addEventListener("click", async () => {
+							const code = pre.querySelector("code");
 
-                    try {
-                        await navigator.clipboard.writeText(code.innerText);
-                        button.textContent = "¡Copiado!";
-                        setTimeout(() => button.textContent = "Copiar", 1500);
-                    } catch {
-                        button.textContent = "Error al copiar";
-                    }
-                });
+							try {
+								await navigator.clipboard.writeText(code.innerText);
+								button.textContent = "¡Copiado!";
+								setTimeout(() => button.textContent = "Copiar", 1500);
+							} catch {
+								button.textContent = "Error al copiar";
+							}
+						});
 
-                pre.parentNode.insertBefore(container, pre);
-                container.appendChild(button);
-                container.appendChild(pre);
-            });
-            document.title=titulo;
-        })
-        .catch(error => {
-            document.getElementById("contenido").textContent =
-                "Error: " + error.message;
-        });
-}
-</script>
+						pre.parentNode.insertBefore(container, pre);
+						container.appendChild(button);
+						container.appendChild(pre);
+					});
+					document.title = titulo;
+				})
+				.catch(error => {
+					document.getElementById("contenido").textContent =
+						"Error: " + error.message;
+				});
+		}
+	</script>
 
 </body>
+
 </html>
