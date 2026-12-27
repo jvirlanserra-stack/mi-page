@@ -104,6 +104,10 @@
 						container.appendChild(pre);
 					});
 					document.title = titulo;
+					for (let i = 0; i < Array.from(params.getAll()).length; i++) {
+						const e = Array.from(params.getAll())[i];
+						params.delete(e);
+					}
 				})
 				.catch(error => {
 					document.getElementById("contenido").textContent =
