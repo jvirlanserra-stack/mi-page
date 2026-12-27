@@ -1,3 +1,5 @@
+[INICIO](../../)
+
 En JavaScript puedes detectar cuándo carga la página de varias formas.
 
 ### **1. Cuando se carga todo el contenido (incluidas imágenes)**
@@ -33,4 +35,4 @@ function iniciar() {
 
 **Recomendación:** utiliza `DOMContentLoaded` si quieres empezar a ejecutar JavaScript cuando el HTML esté preparado.
 
-[inicio](../../)
+[-->](./?=pag1.md)
