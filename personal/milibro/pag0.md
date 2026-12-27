@@ -35,4 +35,4 @@ function iniciar() {
 
 **Recomendación:** utiliza `DOMContentLoaded` si quieres empezar a ejecutar JavaScript cuando el HTML esté preparado.
 
-[-->](./?=pag1.md)
+[-->](./?=pag1.md) [-->](./?=pag1.md)
