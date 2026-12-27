@@ -3,19 +3,19 @@
 
 <head>
   <script id="templates" src="/mi-page/assets/templates/import.js"></script>
-  <title>BETA 0.0.0.0</title>
+  <title>0.0.0.0</title>
 </head>
 
 <body>
   <h1><span onclick="window.location.href='../'">Mi página</span> → <span
-      onclick="window.location.href='./'">UPDATES</span> → BETA-0.0.0.0</h1>
+      onclick="window.location.href='./'">UPDATES</span> → 0.0.0.0</h1>
   <br>
   <b>21/12/2026 20:40</b>
   <br>
   <p id="contenido"></p>
 
   <script>
-    fetch("../p/BETA-0.0.0.0.p.html")
+    fetch("../p/0.0.0.0.p.html")
       .then(r => r.text())
       .then(texto => {
         document.getElementById("contenido").innerHTML = texto;
