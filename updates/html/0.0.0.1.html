@@ -1,3 +1,4 @@
+<!DOCTYPE html>
 <html>
     <head>
         <title>WORKING...</title>
@@ -5,6 +6,14 @@
     <body>
         <h1>WORKING...</h1>
 
-        <script>window.location.href="../"</script>
+        <script>
+        const date = Date.now();
+        let logs = 0;
+        while (Date.now() < date) {
+            logs++;
+            console.log(logs);
+        }
+        window.location.href="../";
+        </script>
     </body>
 </html>
