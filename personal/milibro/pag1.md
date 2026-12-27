@@ -32,3 +32,5 @@ function iniciar() {
 ```
 
 **Recomendación:** utiliza `DOMContentLoaded` si quieres empezar a ejecutar JavaScript cuando el HTML esté preparado.
+
+[inicio](../../)
