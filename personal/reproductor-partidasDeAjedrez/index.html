@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reproductor de ajedrez</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #222;
+    color: white;
+    text-align: center;
+    padding: 15px;
+}
+
+textarea {
+    width: 95%;
+    height: 130px;
+    background: #333;
+    color: white;
+    border: 1px solid #666;
+    padding: 8px;
+    resize: vertical;
+}
+
+button, select {
+    padding: 10px;
+    margin: 4px;
+    cursor: pointer;
+}
+
+#tablero {
+    width: min(90vw, 480px);
+    aspect-ratio: 1;
+    margin: 15px auto;
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    border: 4px solid #111;
+}
+
+.casilla {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: clamp(25px, 8vw, 48px);
+    user-select: none;
+}
+
+.clara { background: #eeeed2; }
+.oscura { background: #769656; }
+
+#estado {
+    margin: 12px;
+    min-height: 24px;
+}
+</style>
+</head>
+
+<body>
+
+<h2>Reproductor de ajedrez</h2>
+
+<textarea id="entrada" placeholder="Pega aquí tu array..."></textarea>
+<br>
+<button onclick="cargar()">Cargar partida</button>
+
+<div id="tablero"></div>
+
+<div>
+    <button onclick="anterior()">⏮</button>
+    <button onclick="reproducir()" id="play">▶ Reproducir</button>
+    <button onclick="siguiente()">⏭</button>
+    <button onclick="reiniciar()">↺</button>
+</div>
+
+<p id="contador">Jugadas: 0</p>
+
+<label>
+    Velocidad:
+    <select id="velocidad">
+        <option value="2000">Lenta</option>
+        <option value="1000" selected>Normal</option>
+        <option value="500">Rápida</option>
+        <option value="200">Muy rápida</option>
+    </select>
+</label>
+
+<div id="estado"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+
+<script>
+const piezas = {
+    w: {
+        k: "♔", q: "♕", r: "♖",
+        b: "♗", n: "♘", p: "♙"
+    },
+    b: {
+        k: "♚", q: "♛", r: "♜",
+        b: "♝", n: "♞", p: "♟"
+    }
+};
+
+let partida = new Chess();
+let movimientos = [];
+let indice = 0;
+let intervalo = null;
+
+const tablero = document.getElementById("tablero");
+const contador = document.getElementById("contador");
+const estado = document.getElementById("estado");
+
+function dibujar() {
+    tablero.innerHTML = "";
+
+    const filas = partida.board();
+
+    for (let y = 0; y < 8; y++) {
+        for (let x = 0; x < 8; x++) {
+            const casilla = document.createElement("div");
+            casilla.className = "casilla " +
+                ((x + y) % 2 === 0 ? "clara" : "oscura");
+
+            const pieza = filas[y][x];
+
+            if (pieza) {
+                casilla.textContent =
+                    piezas[pieza.color][pieza.type];
+            }
+
+            tablero.appendChild(casilla);
+        }
+    }
+
+    contador.textContent =
+        `Jugadas: ${indice} / ${movimientos.length}`;
+}
+
+function convertir(notacion) {
+    return notacion
+        .replace(/^R/, "K")
+        .replace(/^D/, "Q")
+        .replace(/^T/, "R")
+        .replace(/^A/, "B")
+        .replace(/^C/, "N");
+}
+
+function cargar() {
+    detener();
+
+    try {
+        movimientos = JSON.parse(
+            document.getElementById("entrada").value
+        );
+
+        if (!Array.isArray(movimientos)) {
+            throw new Error("El contenido no es un array.");
+        }
+
+        movimientos = movimientos.flat();
+
+        if (!movimientos.every(m => typeof m === "string")) {
+            throw new Error("Hay movimientos incorrectos.");
+        }
+
+        indice = 0;
+        partida.reset();
+
+        estado.textContent = "Partida cargada.";
+        dibujar();
+
+    } catch (e) {
+        estado.textContent = "Error: " + e.message;
+    }
+}
+
+function siguiente() {
+    detener();
+
+    if (indice >= movimientos.length) return;
+
+    const original = movimientos[indice];
+    const notacion = convertir(original);
+
+    try {
+        const resultado = partida.move(notacion);
+
+        if (!resultado) {
+            throw new Error("Movimiento ilegal");
+        }
+
+        indice++;
+        dibujar();
+
+        estado.textContent =
+            `${indice}. ${original}`;
+
+    } catch (e) {
+        estado.textContent =
+            `Error en movimiento ${indice + 1}: ${original}. ${e.message}`;
+    }
+}
+
+function anterior() {
+    detener();
+
+    if (indice <= 0) return;
+
+    partida.undo();
+    indice--;
+    dibujar();
+
+    estado.textContent = "Movimiento deshecho.";
+}
+
+function reiniciar() {
+    detener();
+    partida.reset();
+    indice = 0;
+    dibujar();
+    estado.textContent = "Partida reiniciada.";
+}
+
+function detener() {
+    clearInterval(intervalo);
+    intervalo = null;
+    document.getElementById("play").textContent =
+        "▶ Reproducir";
+}
+
+function reproducir() {
+    if (intervalo) {
+        detener();
+        return;
+    }
+
+    if (indice >= movimientos.length) {
+        reiniciar();
+    }
+
+    document.getElementById("play").textContent =
+        "⏸ Pausar";
+
+    intervalo = setInterval(() => {
+        if (indice >= movimientos.length) {
+            detener();
+            estado.textContent = "Partida terminada.";
+            return;
+        }
+
+        const original = movimientos[indice];
+
+        const resultado = partida.move(
+            convertir(original)
+        );
+
+        if (!resultado) {
+            detener();
+            estado.textContent =
+                `Movimiento ilegal ${indice + 1}: ${original}`;
+            return;
+        }
+
+        indice++;
+        dibujar();
+        estado.textContent = original;
+
+    }, Number(document.getElementById("velocidad").value));
+}
+
+dibujar();
+</script>
+
+</body>
+</html>
