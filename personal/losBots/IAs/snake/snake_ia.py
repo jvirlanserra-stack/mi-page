@@ -2,7 +2,7 @@ import tkinter as tk
 from tkinter import ttk, messagebox
 import random
 import json
-import ialab
+import os
 
 # Snake IA: Q-learning tabular. No necesita instalar librerias externas.
 CELL = 20

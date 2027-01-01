@@ -1,6 +1,6 @@
 import tkinter as tk
 from tkinter import messagebox
-import ialab, json, math, random
+import os, json, math, random
 
 ROWS, COLS = 6, 7
 HIDDEN = 48
