@@ -6,7 +6,7 @@ ROWS, COLS = 6, 7
 HIDDEN = 48
 RATE = 0.015
 DISCOUNT = 0.94
-MODEL = ialab.path.join(ialab.path.dirname(ialab.path.abspath(__file__)), "neuronas_cuatro_en_raya.json")
+MODEL = os.path.join(os.path.dirname(os.path.abspath(__file__)), "neuronas_cuatro_en_raya.json")
 
 def tanh(x):
     return math.tanh(max(-20.0, min(20.0, x)))

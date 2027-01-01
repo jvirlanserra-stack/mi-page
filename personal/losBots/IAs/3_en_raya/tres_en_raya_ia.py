@@ -9,8 +9,8 @@ import random
 # Aprende únicamente de las partidas jugadas contra una persona.
 # Sus pesos se guardan en neuronas_tres_en_raya.json.
 
-BASE_DIR = ialab.path.dirname(ialab.path.abspath(__file__))
-MODEL_FILE = ialab.path.join(BASE_DIR, "neuronas_tres_en_raya.json")
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+MODEL_FILE = os.path.join(BASE_DIR, "neuronas_tres_en_raya.json")
 
 INPUTS = 9
 HIDDEN = 32
@@ -77,7 +77,7 @@ class NeuralNetwork:
             json.dump(data, f)
 
     def load(self):
-        if not ialab.path.exists(MODEL_FILE):
+        if not os.path.exists(MODEL_FILE):
             return False
         try:
             with open(MODEL_FILE, "r", encoding="utf-8") as f:

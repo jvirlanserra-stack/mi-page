@@ -8,9 +8,9 @@ import os
 #   laberinto.txt            -> mapa editable
 #   laberinto_ia_modelo.json -> conocimientos de la IA
 
-BASE_DIR = ialab.path.dirname(ialab.path.abspath(__file__))
-MAZE_FILE = ialab.path.join(BASE_DIR, "laberinto.txt")
-MODEL_FILE = ialab.path.join(BASE_DIR, "laberinto_ia_modelo.json")
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+MAZE_FILE = os.path.join(BASE_DIR, "laberinto.txt")
+MODEL_FILE = os.path.join(BASE_DIR, "laberinto_ia_modelo.json")
 
 ACTIONS = [(0, -1), (1, 0), (0, 1), (-1, 0)]
 ACTION_NAMES = ["arriba", "derecha", "abajo", "izquierda"]
@@ -84,7 +84,7 @@ class Maze:
 
 
 def load_or_create_maze():
-    if not ialab.path.exists(MAZE_FILE):
+    if not os.path.exists(MAZE_FILE):
         with open(MAZE_FILE, "w", encoding="utf-8") as f:
             f.write(generate_maze())
     with open(MAZE_FILE, "r", encoding="utf-8") as f:
@@ -126,7 +126,7 @@ class MazeAI:
             json.dump({"q": self.q, "epsilon": self.epsilon}, f)
 
     def load(self):
-        if not ialab.path.exists(MODEL_FILE):
+        if not os.path.exists(MODEL_FILE):
             return False
         try:
             with open(MODEL_FILE, "r", encoding="utf-8") as f:
@@ -225,7 +225,7 @@ class App:
         self.episodes = 0
         self.target = 5000
         self.set_buttons(False)
-        self.status.config(text="Entrenando en el laberinto del archivo... guardado cada 100 episodiialab.")
+        self.status.config(text="Entrenando en el laberinto del archivo... guardado cada 100 episodios.")
         self.training_chunk()
 
     def training_chunk(self):

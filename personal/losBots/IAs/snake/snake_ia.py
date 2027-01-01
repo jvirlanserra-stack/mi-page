@@ -127,7 +127,7 @@ class SnakeAI:
             json.dump({"q": self.q, "epsilon": self.epsilon}, f)
 
     def load(self):
-        if not ialab.path.exists(MODEL_FILE):
+        if not os.path.exists(MODEL_FILE):
             return False
         try:
             with open(MODEL_FILE, "r", encoding="utf-8") as f:
